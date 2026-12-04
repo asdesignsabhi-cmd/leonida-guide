@@ -58,12 +58,12 @@ h1 .sun { background: linear-gradient(90deg, var(--sun-1), var(--sun-2)); -webki
 .stat b { color: var(--cream); font-variant-numeric: tabular-nums; }
 
 /* ---------- category rail ---------- */
-.rail { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; padding-block: 28px 8px; }
+.rail { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; padding-block: 28px 8px; }
 .tile { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-height: 108px; background: var(--night-2); cursor: pointer; text-align: left; color: var(--cream); padding: 0; font: inherit; }
 .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .2s, transform .4s; }
 .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(18,13,31,.92)); }
 .tile span { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; display: grid; }
-.tile strong { font-family: var(--display); font-weight: 900; font-size: 22px; text-transform: uppercase; line-height: 1; }
+.tile strong { font-family: var(--display); font-weight: 900; font-size: 19px; text-transform: uppercase; line-height: 1; }
 .tile small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .tile:hover img { opacity: .75; transform: scale(1.04); }
 .tile[aria-pressed="true"] { border-color: var(--sun-2); box-shadow: 0 0 0 1px var(--sun-2) inset; }
@@ -190,9 +190,9 @@ footer h2 { font-family: var(--display); font-weight: 900; text-transform: upper
   <div class="hero__img" aria-hidden="true"></div>
   <div class="wrap">
     <img class="hero__logo" src="img/vi-logo.png" alt="Grand Theft Auto VI logo">
-    <div class="eyebrow">GTA 6 · Launch week edition · Updated Nov 21, 2026</div>
+    <div class="eyebrow">GTA 6 · Launch week edition · Updated Dec 4, 2026</div>
     <h1>Leonida <span class="sun">Field Guide</span></h1>
-    <p class="lede">An interactive map, cheat codes, and every Easter egg, rare vehicle, free unique weapon, secret spot, side mission and missable we could verify, with where to go, when to go, and exactly what to do. Tick things off as you find them.</p>
+    <p class="lede">An interactive map, cheat codes, Chapter 2 money makers, and every Easter egg, rare vehicle, free unique weapon, secret spot, side mission and missable we could verify, with where to go, when to go, and exactly what to do. Tick things off as you find them.</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
@@ -319,6 +319,10 @@ const S = {
   pcg_base: ["PC Gamer", "https://www.pcgamer.com/games/grand-theft-auto/gta-6-military-base-location/"],
   beebom_jets: ["Beebom", "https://beebom.com/how-to-get-jets-in-gta-6/"],
   alcast_ch: ["AlcastHQ", "https://alcasthq.com/?p=87563"],
+  wiki_c2: ["GTA Wiki", "https://grandtheftautowiki.com/articles/gta-6-chapter-2-money-guide"],
+  altchar_c2: ["Altchar", "https://www.altchar.com/guides/grand-theft-auto-6-the-fastest-way-to-make-money-in-chapter-2-a6F6V1P4hhlF"],
+  keen_c2: ["KeenGamer", "https://www.keengamer.com/articles/guides/gta-6-chapter-2-starter-guide-best-things-to-do-first/"],
+  g2a_money: ["G2A News", "https://www.g2a.com/news/gta-6-news/gta-6-money-making-guide/"],
   tweaktown: ["TweakTown", "https://www.tweaktown.com/news/114769/gta-6-has-61-cheats-but-youll-have-to-beat-the-story-before-using-any-of-them/index.html"],
   pcg_cheats: ["PC Gamer", "https://www.pcgamer.com/games/grand-theft-auto/gta-6-cheats-list/"],
   rockstar_map: ["Rockstar Games (map)", "https://www.rockstargames.com/VI"],
@@ -332,6 +336,7 @@ const CATS = {
   quest:   { label: "Side missions",   img: "img/quest.jpg" },
   collect: { label: "Collectibles",    img: "img/collect.jpg" },
   miss:    { label: "Missables",       img: "img/miss.jpg" },
+  money:   { label: "Ch. 2 money",     img: "img/money.jpg" },
 };
 
 // ch: chapter it becomes available ("any" = free roam / anytime). conf: multi | single | conflict.
@@ -487,6 +492,21 @@ const D = [
     when: "Time-sensitive in Chapter 3", how: ["Do it as soon as it appears."], conf: "single", src: ["ppx_side"] },
   { id: "m-save", cat: "miss", title: "Make a manual save before 'Tourist Trap'", where: "Pause menu", ch: "1",
     when: "Late Chapter 1", how: ["Use one of the 15 manual save slots before starting 'Tourist Trap'.", "There's no mission replay, so this is your safety net."], conf: "multi", src: ["outputlag_m", "metaforge_m"] },
+  // ---------------- Chapter 2 money ----------------
+  { id: "m2-moses", cat: "money", title: "Sell stolen cars to Moses", where: "Watkins Auto Parts, Port Gellhorn", ch: "2",
+    when: "After Lucia meets Moses in the Chapter 2 story", how: ["Check Moses' map icon: a clock means busy, a dollar sign means he's buying.", "Scan the car with WAiNK (hold Up, then R1/RB). Skip it if the tracker line isn't \"None\".", "Use the slim jim on the door. A smashed window lowers the price.", "Never steal near his shop, make sure nobody is watching, then drive it into his garage."], note: "Ordinary cars paid $650 to $1,600 in one playthrough. Moses needs a short break between sales; sleeping resets him.", conf: "multi", src: ["altchar_c2", "wiki_c2", "keen_c2", "g2a_money"] },
+  { id: "m2-dominator", cat: "money", title: "The Firebug Dominator jackpot", where: "Outside the La Cascara Motel, a short drive north of Moses' shop", ch: "2",
+    when: "Once you can sell to Moses", how: ["Go in quietly: the motel is full of armed gang members.", "Open the top-floor safe first.", "Take the Dominator as your getaway car. It has no tracker.", "Drive carefully: one crash dropped its value to $1,190."], codes: ["Safe: 6969"], note: "Moses paid $6,950 for it in one playthrough.", conf: "single", src: ["wiki_c2"] },
+  { id: "m2-caracara", cat: "money", title: "Truth & Justice Caracara", where: "Fenced yard, east side of the June Warehouse", ch: "2",
+    when: "Chapter 2", how: ["Get in through the broken fence and deal with the guards.", "Leave through the back alley and deliver it to Moses."], note: "Paid $5,875 in one playthrough.", conf: "single", src: ["wiki_c2"] },
+  { id: "m2-brooks", cat: "money", title: "Brooks Boatworks: safe + Smuggler Caracara", where: "Brooks Boatworks, north-east Port Gellhorn", ch: "2",
+    when: "Chapter 2", how: ["Open the upstairs cash safe.", "Press the button by the gate to release the Caracara.", "Moses offered $5,900 for the car."], codes: ["Safe: 6823"], note: "The whole job was worth about $5,300 to $7,900 in one playthrough.", conf: "single", src: ["wiki_c2"] },
+  { id: "m2-vicki", cat: "money", title: "Vicki's Delights job: $10,000", where: "Back-office safe, Delights club, Port Gellhorn", ch: "2",
+    when: "During the Delights job with Vicki", how: ["Use the code Vicki texts you on the back-office safe.", "The $10,000 lands in BuckMe the morning after, not at mission end. Sleep and check again."], codes: ["Safe: 2008"], conf: "single", src: ["wiki_c2"] },
+  { id: "m2-reg", cat: "money", title: "Your first registration is free", where: "Moses, Watkins Auto Parts", ch: "2",
+    when: "Chapter 2", how: ["Don't waste the free registration on a cheap car.", "One guide suggests the Maibatsu '97 Penumbra FF from a Vespucci Island garage (disable the alarm first).", "Later registrations can cost thousands. Moses only takes BuckMe payments."], conf: "single", src: ["keen_c2"] },
+  { id: "m2-cards", cat: "money", title: "Two cards in the Starlet Motel", where: "Motel office bathroom floor + kitchen fridge", ch: "2", miss: true,
+    when: "Before you check out of the motel", how: ["Grab both collectible cards.", "Pawn shops buy cards. A reported 8-card route around Port Gellhorn paid about $3,541."], conf: "single", src: ["wiki_c2"] },
 ];
 
 // ---------- state (per-viewer, optional) ----------
@@ -625,12 +645,13 @@ const P = {
   "gun-crabshack": [53.4, 72.7], "gun-akulus": [51.6, 73.9], "gun-sm69": [50.6, 72.5], "gun-laird-motel": [56.6, 70.7],
   "gun-turnt": [33.8, 61.0], "gun-permit": [36.0, 84.4], "gun-bat": [47.4, 34.3],
   "spot-kalaga": [51.1, 22.3], "spot-meteor": [55.5, 19.5], "spot-sahouse": [66.1, 39.3], "spot-sos": [18.2, 64.0], "spot-wrecks": [47.4, 86.0],
+  "m2-moses": [29.0, 36.6], "m2-dominator": [30.6, 34.2], "m2-caracara": [27.6, 37.8], "m2-brooks": [33.2, 34.0], "m2-vicki": [31.2, 37.4],
   "q-kirk": [54.7, 68.3], "q-shirley": [56.6, 83.0], "q-bret": [45.5, 19.0], "q-yago": [67.1, 51.9], "q-pete": [29.2, 35.3],
 };
-const COL = { egg: "#ff5e8a", car: "#ffb347", gun: "#ff6a3d", spot: "#3fd6c6", quest: "#a98bff", collect: "#4fdc8d", miss: "#ff3b5c" };
+const COL = { egg: "#ff5e8a", car: "#ffb347", gun: "#ff6a3d", spot: "#3fd6c6", quest: "#a98bff", collect: "#4fdc8d", miss: "#ff3b5c", money: "#7CFC9A" };
 let mapCat = "", pinSel = "", zoom = 1;
 
-const PH = { "egg-nest": "img/s/Vice_City_22.jpg", "egg-dexter": "img/s/Vice_City_10.jpg", "egg-cooldog": "img/s/Leonida_Keys_05.jpg", "egg-rxmen": "img/s/Leonida_Keys_03.jpg", "egg-lospantos": "img/s/Jason_Duval_03.jpg", "egg-books": "img/s/Jason_Duval_09.jpg", "egg-skunkape": "img/s/Grassrivers_08.jpg", "egg-ufo": "img/s/Port_Gellhorn_01.jpg", "car-infernus": "img/s/Vice_City_09.jpg", "car-vitello": "img/s/Vice_City_02.jpg", "car-hellfire": "img/s/Vice_City_20.jpg", "car-tempesta": "img/s/Vice_City_03.jpg", "car-banshee": "img/s/Vice_City_08.jpg", "car-furia": "img/s/Vice_City_26.jpg", "car-toros": "img/s/Vice_City_11.jpg", "car-paragon": "img/s/Vice_City_05.jpg", "car-growler": "img/s/Vice_City_24.jpg", "car-mamba": "img/s/Vice_City_14.jpg", "car-sultan": "img/s/Jason_and_Lucia_06.jpg", "car-maverick": "img/s/Mount_Kalaga_National_Park_02.jpg", "car-lazer": "img/s/Leonida_Keys_01.jpg", "car-tank": "img/s/Jason_and_Lucia_09.jpg", "car-cheatveh": "img/s/Vice_City_17.jpg", "gun-crabshack": "img/s/Grassrivers_05.jpg", "gun-akulus": "img/s/Grassrivers_07.jpg", "gun-sm69": "img/s/Grassrivers_06.jpg", "gun-donnie": "img/s/Jason_Duval_18.jpg", "gun-w22": "img/s/Grassrivers_02.jpg", "gun-laird-motel": "img/s/Port_Gellhorn_04.jpg", "gun-laird-hunter": "img/s/Mount_Kalaga_National_Park_03.jpg", "gun-type9": "img/s/Ambrosia_02.jpg", "gun-turnt": "img/s/Grassrivers_04.jpg", "gun-permit": "img/s/Leonida_Keys_04.jpg", "gun-bat": "img/s/Cal_Hampton_01.jpg", "spot-kalaga": "img/s/Mount_Kalaga_National_Park_04.jpg", "spot-meteor": "img/s/Mount_Kalaga_National_Park_01.jpg", "spot-sahouse": "img/s/Port_Gellhorn_06.jpg", "spot-sos": "img/s/Grassrivers_03.jpg", "spot-wrecks": "img/s/Leonida_Keys_07.jpg", "q-kirk": "img/s/Grassrivers_06.jpg", "q-shirley": "img/s/Leonida_Keys_02.jpg", "q-kyle": "img/s/Ambrosia_06.jpg", "q-bret": "img/s/Mount_Kalaga_National_Park_05.jpg", "q-billy": "img/s/Ambrosia_01.jpg", "q-yago": "img/s/Jason_and_Lucia_19.jpg", "q-randy": "img/s/Vice_City_06.jpg", "q-andy": "img/s/Real_Dimez_02.jpg", "q-tyrone": "img/s/Vice_City_21.jpg", "q-pete": "img/s/Port_Gellhorn_03.jpg", "c-mags": "img/s/Lucia_Caminos_08.jpg", "c-meditate": "img/s/Jason_and_Lucia_16.jpg", "c-flamingo": "img/s/Vice_City_26.jpg", "c-cards": "img/s/Vice_City_13.jpg", "c-animals": "img/s/Leonida_Keys_06.jpg", "c-wainK": "img/s/Vice_City_01.jpg", "c-stunts": "img/s/Mount_Kalaga_National_Park_06.jpg", "m-balcony": "img/s/Jason_and_Lucia_13.jpg", "m-mags": "img/s/Jason_Duval_15.jpg", "m-yago": "img/s/Lucia_Caminos_07.jpg", "m-save": "img/s/Jason_and_Lucia_02.jpg" };
+const PH = {"egg-nest": "img/s/Vice_City_22.jpg", "egg-dexter": "img/s/Vice_City_10.jpg", "egg-cooldog": "img/s/Leonida_Keys_05.jpg", "egg-rxmen": "img/s/Leonida_Keys_03.jpg", "egg-lospantos": "img/s/Jason_Duval_03.jpg", "egg-books": "img/s/Jason_Duval_09.jpg", "egg-skunkape": "img/s/Grassrivers_08.jpg", "egg-ufo": "img/s/Port_Gellhorn_01.jpg", "car-infernus": "img/s/Vice_City_09.jpg", "car-vitello": "img/s/Vice_City_02.jpg", "car-hellfire": "img/s/Vice_City_20.jpg", "car-tempesta": "img/s/Vice_City_03.jpg", "car-banshee": "img/s/Vice_City_08.jpg", "car-furia": "img/s/Vice_City_26.jpg", "car-toros": "img/s/Vice_City_11.jpg", "car-paragon": "img/s/Vice_City_05.jpg", "car-growler": "img/s/Vice_City_24.jpg", "car-mamba": "img/s/Vice_City_14.jpg", "car-sultan": "img/s/Jason_and_Lucia_06.jpg", "car-maverick": "img/s/Mount_Kalaga_National_Park_02.jpg", "car-lazer": "img/s/Leonida_Keys_01.jpg", "car-tank": "img/s/Jason_and_Lucia_09.jpg", "car-cheatveh": "img/s/Vice_City_17.jpg", "gun-crabshack": "img/s/Grassrivers_05.jpg", "gun-akulus": "img/s/Grassrivers_07.jpg", "gun-sm69": "img/s/Grassrivers_06.jpg", "gun-donnie": "img/s/Jason_Duval_18.jpg", "gun-w22": "img/s/Grassrivers_02.jpg", "gun-laird-motel": "img/s/Port_Gellhorn_04.jpg", "gun-laird-hunter": "img/s/Mount_Kalaga_National_Park_03.jpg", "gun-type9": "img/s/Ambrosia_02.jpg", "gun-turnt": "img/s/Grassrivers_04.jpg", "gun-permit": "img/s/Leonida_Keys_04.jpg", "gun-bat": "img/s/Cal_Hampton_01.jpg", "spot-kalaga": "img/s/Mount_Kalaga_National_Park_04.jpg", "spot-meteor": "img/s/Mount_Kalaga_National_Park_01.jpg", "spot-sahouse": "img/s/Port_Gellhorn_06.jpg", "spot-sos": "img/s/Grassrivers_03.jpg", "spot-wrecks": "img/s/Leonida_Keys_07.jpg", "q-kirk": "img/s/Grassrivers_06.jpg", "q-shirley": "img/s/Leonida_Keys_02.jpg", "q-kyle": "img/s/Ambrosia_06.jpg", "q-bret": "img/s/Mount_Kalaga_National_Park_05.jpg", "q-billy": "img/s/Ambrosia_01.jpg", "q-yago": "img/s/Jason_and_Lucia_19.jpg", "q-randy": "img/s/Vice_City_06.jpg", "q-andy": "img/s/Real_Dimez_02.jpg", "q-tyrone": "img/s/Vice_City_21.jpg", "q-pete": "img/s/Port_Gellhorn_03.jpg", "c-mags": "img/s/Lucia_Caminos_08.jpg", "c-meditate": "img/s/Jason_and_Lucia_16.jpg", "c-flamingo": "img/s/Vice_City_26.jpg", "c-cards": "img/s/Vice_City_13.jpg", "c-animals": "img/s/Leonida_Keys_06.jpg", "c-wainK": "img/s/Vice_City_01.jpg", "c-stunts": "img/s/Mount_Kalaga_National_Park_06.jpg", "m-balcony": "img/s/Jason_and_Lucia_13.jpg", "m-mags": "img/s/Jason_Duval_15.jpg", "m-yago": "img/s/Lucia_Caminos_07.jpg", "m-save": "img/s/Jason_and_Lucia_02.jpg", "m2-moses": "img/s/Vice_City_09.jpg", "m2-dominator": "img/s/Port_Gellhorn_01.jpg", "m2-caracara": "img/s/Port_Gellhorn_06.jpg", "m2-brooks": "img/s/Port_Gellhorn_03.jpg", "m2-vicki": "img/s/Port_Gellhorn_07.jpg", "m2-reg": "img/s/Jason_and_Lucia_11.jpg", "m2-cards": "img/s/Port_Gellhorn_05.jpg"};
 function shot(d) {
   if (d.img) return `<div class="shot"><img src="${d.img}" alt="${esc(d.title)}, official Rockstar screenshot" loading="lazy"><small>Official · this vehicle</small></div>`;
   const n = PH[d.id];
